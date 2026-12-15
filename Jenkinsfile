@@ -26,9 +26,10 @@ pipeline {
         }
 
         stage('4. Push Image to Registry') {
-            steps {
-                bat "docker push ${REGISTRY}/${IMAGE_NAME}:${BUILD_NUMBER}"
-                  }
+    steps {
+        bat 'docker push localhost:5000/abh-app:6'
+    }
+}
         }
     }
 
