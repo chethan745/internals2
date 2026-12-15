@@ -17,9 +17,8 @@ pipeline {
 
         stage('2. Application Build & Test') {
             steps {
-                bat 'where python'
                 bat 'python --version'
-                bat 'python -m pip install --upgrade pip'
+                bat 'python -m pip --version'
                 bat 'python -m pip install -r requirements.txt'
             }
         }
@@ -40,16 +39,16 @@ pipeline {
 
     post {
         success {
-            echo "Pipeline succeeded!"
-            echo "Docker Image: ${REGISTRY}/${IMAGE_NAME}:${BUILD_NUMBER}"
+            echo "SUCCESS: Docker image built and pushed!"
+            echo "Image: ${REGISTRY}/${IMAGE_NAME}:${BUILD_NUMBER}"
         }
 
         failure {
-            echo "Pipeline failed! Check the Console Output."
+            echo "ERROR: Jenkins pipeline failed!"
         }
 
         always {
-            echo "Jenkins Pipeline Execution Completed."
+            echo "Pipeline execution completed."
         }
     }
 }
