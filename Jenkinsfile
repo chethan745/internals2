@@ -1,4 +1,3 @@
-
 pipeline {
     agent any
 
@@ -8,7 +7,6 @@ pipeline {
     }
 
     stages {
-
         stage('1. Checkout Code') {
             steps {
                 checkout scm
@@ -17,15 +15,12 @@ pipeline {
 
         stage('2. Application Build & Test') {
             steps {
-                bat 'python --version'
-                bat 'python -m pip --version'
-                bat 'python -m pip install -r requirements.txt'
+               bat 'C:\\Users\\VVCE\\AppData\\Local\\Programs\\Python\\Python314\\python.exe'
             }
         }
 
         stage('3. Build & Tag Docker Image') {
             steps {
-                bat 'docker --version'
                 bat "docker build -t ${REGISTRY}/${IMAGE_NAME}:${BUILD_NUMBER} ."
             }
         }
@@ -33,22 +28,13 @@ pipeline {
         stage('4. Push Image to Registry') {
             steps {
                 bat "docker push ${REGISTRY}/${IMAGE_NAME}:${BUILD_NUMBER}"
-            }
+                  }
         }
     }
 
     post {
         success {
-            echo "SUCCESS: Docker image built and pushed!"
-            echo "Image: ${REGISTRY}/${IMAGE_NAME}:${BUILD_NUMBER}"
-        }
-
-        failure {
-            echo "ERROR: Jenkins pipeline failed!"
-        }
-
-        always {
-            echo "Pipeline execution completed."
+            echo "Pipeline succeeded! Image ${REGISTRY}/${IMAGE_NAME}:${BUILD_NUMBER} is available locally and in the registry."
         }
     }
 }
